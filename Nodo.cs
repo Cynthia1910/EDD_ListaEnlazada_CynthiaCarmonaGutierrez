@@ -1,8 +1,13 @@
 ﻿using System;
 
-public class Class1
+public class Nodo
 {
-	public Class1()
+    public int Dato;
+    public Nodo Siguiente;
+
+    public Nodo(int Dato)
 	{
+		this.Dato = Dato;
+		this.Siguiente = null;
 	}
 }

@@ -1,1 +1,6 @@
-<Solution />
+<Solution>
+  <Folder Name="/Elementos de la solución/">
+    <File Path="MiListaEnlazada.cs" />
+    <File Path="Nodo.cs" />
+  </Folder>
+</Solution>
