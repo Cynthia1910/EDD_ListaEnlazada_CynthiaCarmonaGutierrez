@@ -2,23 +2,23 @@
 
 public class MiListaEnlazada
 {
-	private Nodo _inicio;
-	private Nodo _fin;
-	private int _cantidad;
+    private Nodo _inicio;
+    private Nodo _fin;
+    private int _cantidad;
     .
     public MiListaEnlazada()
-	{
-		this._inicio = null;
-		this._fin = null;
-		this._cantidad = 0;
-	}
-
-	public bool EstaVacia
     {
-		get { return this._inicio == null; }
+        this._inicio = null;
+        this._fin = null;
+        this._cantidad = 0;
     }
 
-	public int Cantidad
+    public bool EstaVacia
+    {
+        get { return this._inicio == null; }
+    }
+
+    public int Cantidad
     {
         get { return this._cantidad; }
     }
@@ -146,6 +146,7 @@ public class MiListaEnlazada
         return true;
     }
 
+    //método 6: Mostrar la lista
     public override string ToString()
     {
         if (this.EstaVacia)
@@ -163,5 +164,154 @@ public class MiListaEnlazada
         }
         resultado += "null";
         return resultado;
+    }
+
+    //método 4: Modifica el valor almacenado en una posición determinada.
+    public bool Cambiar(int posicion, int nuevoValor)
+    {
+        if (posicion < 0 || posicion >= this._cantidad)
+        {
+            return false;
+        }
+        Nodo? actual = this._inicio;
+
+        for (int i = 0; i < posicion; i++)
+        {
+            actual = actual.Siguiente;
+        }
+        actual.Dato = nuevoValor;
+        return true;
+    }
+
+    //método 5: Llenar la lista con valores aleatorios
+    public bool Llenar(int cantidad)
+    {
+        if (cantidad <= 0)
+        {
+            return false;
+        }
+        Random random = new Random();
+        for (int i = 0; i < cantidad; i++)
+        {
+            int valorAleatorio = random.Next(1, 101); // Genera un número aleatorio entre 1 y 100
+            this.Agregar(valorAleatorio);
+        }
+        return true;
+    }
+
+    //Métodos de Análisis Numérico
+
+    //método 7: Determinar si un número es par
+    public bool esPar(int numero)
+    {
+        return numero % 2 == 0;
+    }
+
+    //método 8: Determinar si un número es primo
+    public bool esPrimo(int numero)
+    {
+        if (numero <= 1)
+        {
+            return false;
+        }
+        for (int i = 2; i <= Math.Sqrt(numero); i++)
+        {
+            if (numero % i == 0)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    //método 9: Devuelve todos los números pares de la lista.
+    public MiListaEnlazada ObtenerPares()
+    {
+        MiListaEnlazada listaPares = new MiListaEnlazada();
+        Nodo actual = this._inicio;
+        while (actual != null)
+        {
+            if (esPar(actual.Dato))
+            {
+                listaPares.Agregar(actual.Dato);
+            }
+            actual = actual.Siguiente;
+        }
+        return listaPares;
+    }
+
+    //método 10: Devuelve todos los números primos de la lista.
+    public MiListaEnlazada ObtenerPrimos()
+    {
+        MiListaEnlazada listaPrimos = new MiListaEnlazada();
+        Nodo actual = this._inicio;
+        while (actual != null)
+        {
+            if (esPrimo(actual.Dato))
+            {
+                listaPrimos.Agregar(actual.Dato);
+            }
+            actual = actual.Siguiente;
+        }
+        return listaPrimos;
+    }
+
+    //Métodos de Búsqueda
+    //metodo 11: BusquedaSecuencial.
+    public int BusquedaSecuencial(int valor)
+    {
+        Nodo actual = this._inicio;
+        int posicion = 0;
+
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+            {
+                return posicion;
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return -1; // Valor no encontrado
+    }
+
+    //metodo 12: BusquedaSecuencialMejorada.
+    public int UltimasComparaciones { get; private set; } 
+    public int BusquedaSecuencial(int valor)
+    {
+        Nodo actual = this._inicio;
+        int posicion = 0;
+        this.UltimasComparaciones = 0; // Reinicia el contador de comparaciones
+
+        while (actual != null)
+        {
+            this.UltimasComparaciones++; // Incrementa el contador de comparaciones
+
+            if (actual.Dato == valor)
+            {
+                return posicion;
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return -1; // Valor no encontrado
+    }
+
+    //metodo 13: BuscarTodos
+    public MiListaEnlazada BuscarTodos(int valor)
+    {
+        MiListaEnlazada listaResultados = new MiListaEnlazada();
+        Nodo actual = this._inicio;
+        int posicion = 0;
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+            {
+                listaResultados.Agregar(posicion);
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return listaResultados;
     }
 }
