@@ -314,4 +314,111 @@ public class MiListaEnlazada
         }
         return listaResultados;
     }
+
+    //Métodos de Ordenamiento
+
+    //método 14: Ordenamiento Burbuja (Bubble Sort)
+    public void OrdenarBurbuja()
+    {
+        if (this.EstaVacia || this._cantidad < 2)
+        {
+            return;
+        }
+
+        bool huboIntercambio;
+        do
+        {
+            huboIntercambio = false;
+            Nodo actual = this._inicio;
+
+            while (actual != null && actual.Siguiente != null)
+            {
+                if (actual.Dato > actual.Siguiente.Dato)
+                {
+                    int temp = actual.Dato;
+                    actual.Dato = actual.Siguiente.Dato;
+                    actual.Siguiente.Dato = temp;
+                    huboIntercambio = true;
+                }
+                actual = actual.Siguiente;
+            }
+        } while (huboIntercambio);
+    }
+
+    //método 15: Ordenamiento por Selección (Selection Sort)
+    public void OrdenarSeleccion()
+    {
+        if (this.EstaVacia || this._cantidad < 2)
+        {
+            return;
+        }
+
+        Nodo actual = this._inicio;
+        while (actual != null)
+        {
+            Nodo minimo = actual;
+            Nodo siguiente = actual.Siguiente;
+
+            while (siguiente != null)
+            {
+                if (siguiente.Dato < minimo.Dato)
+                {
+                    minimo = siguiente;
+                }
+                siguiente = siguiente.Siguiente;
+            }
+
+            if (minimo != actual)
+            {
+                int temp = actual.Dato;
+                actual.Dato = minimo.Dato;
+                minimo.Dato = temp;
+            }
+            actual = actual.Siguiente;
+        }
+    }
+
+    //método 16: Ordenamiento por Inserción (Insertion Sort)
+    public void OrdenarInsercion()
+    {
+        if (this.EstaVacia || this._cantidad < 2)
+        {
+            return;
+        }
+
+        Nodo ordenada = null;
+        Nodo actual = this._inicio;
+
+        while (actual != null)
+        {
+            Nodo siguiente = actual.Siguiente;
+
+            if (ordenada == null || ordenada.Dato >= actual.Dato)
+            {
+                actual.Siguiente = ordenada;
+                ordenada = actual;
+            }
+            else
+            {
+                Nodo temp = ordenada;
+                while (temp.Siguiente != null && temp.Siguiente.Dato < actual.Dato)
+                {
+                    temp = temp.Siguiente;
+                }
+                actual.Siguiente = temp.Siguiente;
+                temp.Siguiente = actual;
+            }
+            actual = siguiente;
+        }
+
+        this._inicio = ordenada;
+
+        // Actualizar la referencia _fin
+        Nodo recorrido = this._inicio;
+        while (recorrido != null && recorrido.Siguiente != null)
+        {
+            recorrido = recorrido.Siguiente;
+        }
+        this._fin = recorrido;
+    }
 }

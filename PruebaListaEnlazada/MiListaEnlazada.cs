@@ -193,7 +193,7 @@ public class MiListaEnlazada
         Random random = new Random();
         for (int i = 0; i < cantidad; i++)
         {
-            int valorAleatorio = random.Next(1, 101); // Genera un número aleatorio entre 1 y 100
+            int valorAleatorio = random.Next(1, 1000000); 
             this.Agregar(valorAleatorio);
         }
         return true;
@@ -254,5 +254,171 @@ public class MiListaEnlazada
             actual = actual.Siguiente;
         }
         return listaPrimos;
+    }
+
+    //Métodos de Búsqueda
+    //metodo 11: BusquedaSecuencial.
+    public int BusquedaSecuencial(int valor)
+    {
+        Nodo actual = this._inicio;
+        int posicion = 0;
+
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+            {
+                return posicion;
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return -1; // Valor no encontrado
+    }
+
+    //metodo 12: BusquedaSecuencialMejorada.
+    public int UltimasComparaciones { get; private set; }
+    public int BusquedaSecuencialMejorada(int valor)
+    {
+        Nodo actual = this._inicio;
+        int posicion = 0;
+        this.UltimasComparaciones = 0; // Reinicia el contador de comparaciones
+
+        while (actual != null)
+        {
+            this.UltimasComparaciones++; // Incrementa el contador de comparaciones
+
+            if (actual.Dato == valor)
+            {
+                return posicion;
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return -1; // Valor no encontrado
+    }
+
+    //metodo 13: BuscarTodos
+    public MiListaEnlazada BuscarTodos(int valor)
+    {
+        MiListaEnlazada listaResultados = new MiListaEnlazada();
+        Nodo actual = this._inicio;
+        int posicion = 0;
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+            {
+                listaResultados.Agregar(posicion);
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return listaResultados;
+    }
+
+    //Métodos de Ordenamiento
+
+    //método 14: Ordenamiento Burbuja (Bubble Sort)
+    public void OrdenarBurbuja()
+    {
+        if (this.EstaVacia || this._cantidad < 2)
+        {
+            return;
+        }
+
+        bool huboIntercambio;
+        do
+        {
+            huboIntercambio = false;
+            Nodo actual = this._inicio;
+
+            while (actual != null && actual.Siguiente != null)
+            {
+                if (actual.Dato > actual.Siguiente.Dato)
+                {
+                    int temp = actual.Dato;
+                    actual.Dato = actual.Siguiente.Dato;
+                    actual.Siguiente.Dato = temp;
+                    huboIntercambio = true;
+                }
+                actual = actual.Siguiente;
+            }
+        } while (huboIntercambio);
+    }
+
+    //método 15: Ordenamiento por Selección (Selection Sort)
+    public void OrdenarSeleccion()
+    {
+        if (this.EstaVacia || this._cantidad < 2)
+        {
+            return;
+        }
+
+        Nodo actual = this._inicio;
+        while (actual != null)
+        {
+            Nodo minimo = actual;
+            Nodo siguiente = actual.Siguiente;
+
+            while (siguiente != null)
+            {
+                if (siguiente.Dato < minimo.Dato)
+                {
+                    minimo = siguiente;
+                }
+                siguiente = siguiente.Siguiente;
+            }
+
+            if (minimo != actual)
+            {
+                int temp = actual.Dato;
+                actual.Dato = minimo.Dato;
+                minimo.Dato = temp;
+            }
+            actual = actual.Siguiente;
+        }
+    }
+
+    //método 16: Ordenamiento por Inserción (Insertion Sort)
+    public void OrdenarInsercion()
+    {
+        if (this.EstaVacia || this._cantidad < 2)
+        {
+            return;
+        }
+
+        Nodo ordenada = null;
+        Nodo actual = this._inicio;
+
+        while (actual != null)
+        {
+            Nodo siguiente = actual.Siguiente;
+
+            if (ordenada == null || ordenada.Dato >= actual.Dato)
+            {
+                actual.Siguiente = ordenada;
+                ordenada = actual;
+            }
+            else
+            {
+                Nodo temp = ordenada;
+                while (temp.Siguiente != null && temp.Siguiente.Dato < actual.Dato)
+                {
+                    temp = temp.Siguiente;
+                }
+                actual.Siguiente = temp.Siguiente;
+                temp.Siguiente = actual;
+            }
+            actual = siguiente;
+        }
+
+        this._inicio = ordenada;
+
+        // Actualizar la referencia _fin
+        Nodo recorrido = this._inicio;
+        while (recorrido != null && recorrido.Siguiente != null)
+        {
+            recorrido = recorrido.Siguiente;
+        }
+        this._fin = recorrido;
     }
 }
